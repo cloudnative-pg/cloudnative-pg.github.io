@@ -20,3 +20,8 @@ staticDir = ['assets']
 [taxonomies]
   author = 'authors'
   tag = 'tags'
+
+# Hugo 0.171 enables the embedded link hook by default. It resolves our
+# absolute /documentation/... links to static dirs and fails to publish them.
+[markup.goldmark.renderHooks.link]
+  useEmbedded = "never"
