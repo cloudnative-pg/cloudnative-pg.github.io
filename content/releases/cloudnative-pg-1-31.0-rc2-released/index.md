@@ -44,8 +44,8 @@ toolchain.
 - **The liveness probe has a 5 second termination grace period by default**,
   so a stuck instance manager can no longer keep running while a new primary
   is promoted. Clusters go through a one-time rolling update.
-- **Safer failover quorum**: the failover quorum is now published only once
-  enough synchronous standbys have flushed the current WAL position, and a new
+- **Safer failover quorum**: the quorum is now published only once enough
+  synchronous standbys have flushed the current WAL position, and a new
   `NoPromotableInstance` condition reports when no primary can be elected.
 
 For everything else, including the other fixes and enhancements, see the
