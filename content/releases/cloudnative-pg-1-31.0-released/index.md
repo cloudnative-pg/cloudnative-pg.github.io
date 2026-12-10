@@ -34,10 +34,10 @@ resource resizing of instance Pods and support for PostgreSQL 19. It is the
 first minor release since CloudNativePG
 [became a CNCF Incubating project](https://www.cncf.io/blog/2026/11/10/cloudnativepg-becomes-a-cncf-incubating-project/).
 
-<!-- REFRESH the contributor and commit numbers from the final v1.31.0 tag before publishing (counted on main at the release notes commit, v1.30.0..f82af43c4, bots excluded from the contributors). -->
+<!-- REFRESH the contributor and commit numbers from the final v1.31.0 tag before publishing (counted on main at the release notes commit, v1.30.0..0301ec0b6, bots excluded from the contributors). -->
 This is one of the biggest releases in the history of the project. Since
-1.30.0, **50 contributors** have made **475 commits**: **8 new features**,
-**8 enhancements**, **3 security and supply chain improvements**, **13 fixes**
+1.30.0, **50 contributors** have made **479 commits**: **8 new features**,
+**8 enhancements**, **4 security and supply chain improvements**, **13 fixes**
 and **10 important changes** to read before upgrading. The project keeps
 growing, and each minor release makes the operator safer, easier to observe and
 more declarative. Thank you to everyone who contributed, and to everyone who
@@ -127,6 +127,24 @@ image.
 
 ---
 
+## Security advisory
+
+Both releases fix
+[`GHSA-725c-v6f3-3fwv`](https://github.com/cloudnative-pg/cloudnative-pg/security/advisories/GHSA-725c-v6f3-3fwv).
+A `bootstrap.initdb.import` of type `monolith` with a non-empty `roles` list
+wrote the password verifiers (SCRAM-SHA-256 or md5) of all the user-created
+roles of the source database to the logs of the import. The import no longer
+logs them, and the suppression of PostgreSQL statement logging used for
+statements that carry a password now also covers duration, sampled and parse
+tree logging. It applies to managed roles, `DatabaseRole` resources and
+passwords sourced from `Secret`s too.
+
+If you ran such an import on an affected version and retained its logs, change
+the passwords of all the source roles that have one and of the imported roles
+on the destination, and purge the logs. See the advisory for details.
+
+---
+
 ## Other notable enhancements
 
 - **`pg_basebackup` bootstrap**: `additionalArgs` passes custom arguments to
@@ -187,7 +205,7 @@ The full list of changes is in the
 **CloudNativePG 1.30.3** is released together with 1.31.0. It backports
 PostgreSQL 19 support, the Cosign signing of each architecture-specific image
 manifest, the `Pooler` hardening, `kubectl cnpg promote` and `status`
-improvements, and 14 fixes. See the
+improvements, the fix for `GHSA-725c-v6f3-3fwv` and 14 other fixes. See the
 [release notes for 1.30](https://cloudnative-pg.io/docs/1.30/release_notes/v1.30/#version-1303).
 
 We recommend that all users upgrade. Follow the
