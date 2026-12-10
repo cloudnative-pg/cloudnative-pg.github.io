@@ -80,13 +80,12 @@ the previous primary has), or cancel the switchover with
 
 This release also strengthens the failover quorum logic.
 
-### Export logs via OpenTelemetry, without a DaemonSet
+### Export logs via OpenTelemetry
 
 The operator, the instance manager and the PgBouncer instance manager can now
 send their logs via OTLP (gRPC or HTTP, with TLS and headers) directly to an
-OpenTelemetry collector, with no DaemonSet or sidecar required. It is enabled
-with the standard `OTEL_*` environment variables, so each `Cluster` can even use
-its own collector. PostgreSQL and PGAudit records are exported as structured
+OpenTelemetry collector. It is enabled with the standard `OTEL_*` environment
+variables, so each `Cluster` can even use its own collector. PostgreSQL and PGAudit records are exported as structured
 attributes, and the export never slows PostgreSQL down.
 
 ### Improved declarative database and role support
