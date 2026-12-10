@@ -73,9 +73,10 @@ June 2027.
 The switchover check matters most with asynchronous replication, where a
 replica can lag behind the primary. In 1.31 the promotion is held back until
 the replica has all the data, so data consistency takes precedence. You then
-have three options: wait, promote anyway by removing the `cnpg.io/position` annotation from the `Lease` (the replica
-promotes without the data that only the previous primary has), or cancel the
-switchover with `kubectl cnpg promote --force`. Failovers are never held back.
+have three options: wait, promote anyway by removing the `cnpg.io/position`
+annotation from the `Lease` (the replica promotes without the data that only
+the previous primary has), or cancel the switchover with
+`kubectl cnpg promote --force`. Failovers are never held back.
 
 This release also strengthens the failover quorum logic.
 
@@ -187,6 +188,10 @@ first. The main points:
 - The `observed` value of the `cnpg_collector_sync_replicas` metric now counts
   all standbys attached as synchronous. Alerts must use `observed < expected`,
   not `!=`.
+- New clusters generate their certificates with ECDSA P-384 keys, not P-256.
+  Existing clusters keep P-256 and need no action. Moving one to P-384 replaces
+  its CA, so plan for the impact on clients first. See the upgrade
+  documentation for the steps.
 
 > **Looking ahead:** CloudNativePG 1.31 is the last minor release that ships
 > with native Barman Cloud support, which is removed starting from 1.32.0.
