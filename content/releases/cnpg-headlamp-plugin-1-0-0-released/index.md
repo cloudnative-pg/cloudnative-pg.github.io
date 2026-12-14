@@ -1,5 +1,5 @@
 ---
-title: "CloudNativePG Headlamp Plugin 1.0.0 Released!"
+title: "CNPG Headlamp Plugin 1.0.0 Released!"
 # TODO before publishing: set the release date and remove "draft"
 date: 2026-12-13
 draft: true
@@ -7,7 +7,7 @@ authors:
  - tnocentini
  - leonardoce
 image:
-    url: elephant-headlamp.png
+    url: elephant-family-headlamp.png
 tags:
  - release
  - headlamp
@@ -16,11 +16,11 @@ tags:
  - cloudnativepg
  - cnpg
  - postgresql
-summary: "The first generally available release of the CloudNativePG plugin for Headlamp lets you see and operate your PostgreSQL clusters from a Kubernetes UI."
+summary: "The first generally available release of the CNPG plugin for Headlamp lets you see and operate your PostgreSQL clusters from a Kubernetes UI."
 ---
 
 The CloudNativePG Community announces **version 1.0.0** of the
-[CloudNativePG plugin for Headlamp](https://github.com/cloudnative-pg/cnpg-headlamp-plugin),
+[CNPG plugin for Headlamp](https://github.com/cloudnative-pg/cnpg-headlamp-plugin),
 its first generally available release.
 
 [Headlamp](https://headlamp.dev/) is an open source Kubernetes UI, developed
@@ -47,8 +47,6 @@ and does not replace them.
 Actions follow your Kubernetes permissions: what you can do in the plugin is
 what your role allows.
 
-[Klio](https://klio.cloudnative-pg.io/) support is **experimental**, like Klio
-itself.
 
 ![The Logs tab of a cluster, with insight tiles, activity by instance and the log stream](cluster-logs.png)
 
@@ -59,7 +57,7 @@ donated to the CloudNativePG community, as told in
 [From a conversation to the CNPG Headlamp Plugin](/blog/headlamp-plugin/).
 Since that article, the releases leading to 1.0.0 added hibernation and fencing,
 scaling, a PostgreSQL configuration editor, a unified log view, port
-forwarding, cluster forking, the map integration and Klio support.
+forwarding, cluster forking, the map integration and [Klio](https://klio.cloudnative-pg.io/) support.
 
 ![Two clusters on the Headlamp map, connected to their Pods and volumes](cluster-map.png)
 
