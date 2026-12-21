@@ -66,9 +66,6 @@ recovery window.
 
 ## Get it
 
-<!-- TODO: confirm the minimum Headlamp version, and add any other commitment
-     the component owners agree comes with general availability. -->
-
 You need Headlamp 0.42 or later, and CloudNativePG 1.30 or 1.31. The plugin
 supports the CloudNativePG minor releases it has been tested with, for as long
 as CloudNativePG
