@@ -5,7 +5,7 @@ authors:
  - tnocentini
  - leonardoce
 image:
-    url: elephant-family-headlamp.png
+    url: elephant-family-headlamp.jpg
 tags:
  - release
  - headlamp
