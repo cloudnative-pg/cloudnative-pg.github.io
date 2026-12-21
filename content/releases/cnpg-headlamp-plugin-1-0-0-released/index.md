@@ -14,7 +14,7 @@ tags:
  - cloudnativepg
  - cnpg
  - postgresql
-summary: "The first generally available release of the CNPG plugin for Headlamp lets you see and operate your PostgreSQL clusters from a Kubernetes UI."
+summary: "The first generally available release of the CNPG plugin for Headlamp lets you inspect and operate your PostgreSQL clusters from a Kubernetes UI."
 ---
 
 The CloudNativePG Community announces **version 1.0.0** of the
@@ -22,11 +22,11 @@ The CloudNativePG Community announces **version 1.0.0** of the
 its first generally available release.
 
 [Headlamp](https://headlamp.dev/) is an open source Kubernetes UI, developed
-under Kubernetes SIG UI. The plugin adds CloudNativePG to it, so you can see
-what your PostgreSQL clusters are doing and act on them from the same place
-where you look at the rest of your Kubernetes resources. It works next to
-`kubectl` and the [`cnpg` plugin](https://cloudnative-pg.io/docs/devel/kubectl-plugin),
-and does not replace them.
+under Kubernetes SIG UI. The plugin adds CloudNativePG to it, so you can
+monitor your PostgreSQL clusters and act on them from the same place you manage
+the rest of your Kubernetes resources. It complements `kubectl` and the
+[`cnpg` plugin](https://cloudnative-pg.io/docs/devel/kubectl-plugin)
+rather than replacing them.
 
 ## What you can do with it
 
@@ -46,7 +46,7 @@ and does not replace them.
 - **Manage related resources**: poolers, databases, roles, publications,
   subscriptions and image catalogs.
 
-Actions follow your Kubernetes permissions: what you can do in the plugin is
+Actions in the plugin follow your Kubernetes permissions: you can do only
 what your role allows.
 
 ![The Logs tab of a cluster, with insight tiles, activity by instance and the log stream](cluster-logs.png)
@@ -54,7 +54,7 @@ what your role allows.
 ## How we got here
 
 The plugin started as a spare-time experiment by Tamara Nocentini and was
-donated to the CloudNativePG community, as told in
+donated to the CloudNativePG community, as detailed in
 [From a conversation to the CNPG Headlamp Plugin](/blog/headlamp-plugin/).
 Since that article, the releases leading to 1.0.0 added hibernation and fencing,
 scaling, a PostgreSQL configuration editor, a unified log view, port
