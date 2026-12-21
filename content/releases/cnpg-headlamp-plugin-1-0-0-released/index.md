@@ -1,8 +1,6 @@
 ---
 title: "CNPG Headlamp Plugin 1.0.0 Released!"
-# TODO before publishing: set the release date and remove "draft"
-date: 2026-12-13
-draft: true
+date: 2026-12-21
 authors:
  - tnocentini
  - leonardoce
@@ -32,12 +30,16 @@ and does not replace them.
 
 ## What you can do with it
 
+- **Set up your environment**: install CloudNativePG, cert-manager, the backup
+  plugins and the official PostgreSQL image catalogs, following the guide on the
+  operator status page.
 - **Operate clusters**: create them with a guided form, scale them, switch over
   the primary, fence instances, hibernate and resume them, edit the PostgreSQL
   configuration, and fork a running cluster into a new one.
 - **Understand what is happening**: check live metrics, search the logs of all
-  instances in one view, open a `psql` terminal or forward a port, and see your
-  clusters on the Headlamp map.
+  instances in one view, open a `psql` terminal or forward a port, follow the
+  primary's heartbeat and the failover quorum state, and see your clusters on
+  the Headlamp map.
 - **Protect your data**: take on-demand and scheduled backups through the
   Barman Cloud plugin, Klio or volume snapshots, and recover into a new
   cluster from a Barman Cloud object store.
@@ -46,7 +48,6 @@ and does not replace them.
 
 Actions follow your Kubernetes permissions: what you can do in the plugin is
 what your role allows.
-
 
 ![The Logs tab of a cluster, with insight tiles, activity by instance and the log stream](cluster-logs.png)
 
@@ -57,7 +58,9 @@ donated to the CloudNativePG community, as told in
 [From a conversation to the CNPG Headlamp Plugin](/blog/headlamp-plugin/).
 Since that article, the releases leading to 1.0.0 added hibernation and fencing,
 scaling, a PostgreSQL configuration editor, a unified log view, port
-forwarding, cluster forking, the map integration and [Klio](https://klio.cloudnative-pg.io/) support.
+forwarding, cluster forking, the map integration and
+[Klio](https://klio.cloudnative-pg.io/) support, including retention based on a
+recovery window.
 
 ![Two clusters on the Headlamp map, connected to their Pods and volumes](cluster-map.png)
 
