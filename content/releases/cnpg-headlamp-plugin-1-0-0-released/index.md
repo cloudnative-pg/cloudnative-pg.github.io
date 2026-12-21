@@ -25,7 +25,7 @@ its first generally available release.
 under Kubernetes SIG UI. The plugin adds CloudNativePG to it, so you can
 monitor your PostgreSQL clusters and act on them from the same place you manage
 the rest of your Kubernetes resources. It complements `kubectl` and the
-[`cnpg` plugin](https://cloudnative-pg.io/docs/devel/kubectl-plugin)
+[`cnpg` plugin](https://cloudnative-pg.io/docs/current/kubectl-plugin)
 rather than replacing them.
 
 ## What you can do with it
@@ -69,7 +69,7 @@ recovery window.
 You need Headlamp 0.42 or later, and CloudNativePG 1.30 or 1.31. The plugin
 supports the CloudNativePG minor releases it has been tested with, for as long
 as CloudNativePG
-[supports them](https://cloudnative-pg.io/docs/devel/supported_releases/).
+[supports them](https://cloudnative-pg.io/docs/current/supported_releases/).
 
 In Headlamp Desktop, open the Plugin Catalog, search for `cnpg` and click
 **Install**. To run Headlamp inside your cluster, or to install the plugin by
