@@ -59,7 +59,7 @@ donated to the CloudNativePG community, as detailed in
 Since that article, the releases leading to 1.0.0 added hibernation and fencing,
 scaling, a PostgreSQL configuration editor, a unified log view, port
 forwarding, cluster forking, the map integration and
-[Klio](https://klio.cloudnative-pg.io/) support, including retention based on a
+[Klio](https://cloudnative-pg.io/klio/) support, including retention based on a
 recovery window.
 
 ![Two clusters on the Headlamp map, connected to their Pods and volumes](cluster-map.png)
