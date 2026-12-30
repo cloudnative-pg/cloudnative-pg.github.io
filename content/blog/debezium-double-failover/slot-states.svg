@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="Helvetica,Arial,sans-serif" role="img" aria-label="State of the Debezium slot on instances A, B and C at each step of an A to B to A round trip">
+<rect width="900" height="460" rx="10" fill="#ffffff"/>
+<g font-size="17" font-weight="bold" fill="#1f2937"><text x="30" y="42">Step</text><text x="385" y="42" text-anchor="middle">A</text><text x="585" y="42" text-anchor="middle">B</text><text x="785" y="42" text-anchor="middle">C</text></g>
+<g font-size="15" fill="#1f2937">
+<text x="30" y="92">1. Before</text><text x="30" y="112" fill="#6b7280" font-size="13">Debezium created the slot on A</text>
+<text x="30" y="172">2. A → B</text><text x="30" y="192" fill="#6b7280" font-size="13">A's slot is dropped and recreated</text>
+<text x="30" y="252">3a. Straight back to A</text><text x="30" y="272" fill="#6b7280" font-size="13">promotion discards A's temporary slot</text>
+<text x="30" y="332">3b. Wait, then back to A</text><text x="30" y="352" fill="#6b7280" font-size="13">Debezium consumed from B first</text>
+<text x="30" y="418">3c. On to C instead</text></g>
+<g font-size="14" text-anchor="middle">
+<g fill="#dcfce7" stroke="#16a34a"><rect x="300" y="68" width="170" height="50" rx="8" stroke-width="3"/><rect x="500" y="68" width="170" height="50" rx="8"/><rect x="700" y="68" width="170" height="50" rx="8"/><rect x="500" y="148" width="170" height="50" rx="8" stroke-width="3"/><rect x="700" y="148" width="170" height="50" rx="8"/><rect x="300" y="308" width="170" height="50" rx="8" stroke-width="3"/><rect x="500" y="308" width="170" height="50" rx="8"/><rect x="700" y="308" width="170" height="50" rx="8"/><rect x="500" y="388" width="170" height="50" rx="8"/><rect x="700" y="388" width="170" height="50" rx="8" stroke-width="3"/></g>
+<g fill="#fef3c7" stroke="#d97706"><rect x="300" y="148" width="170" height="50" rx="8"/><rect x="300" y="388" width="170" height="50" rx="8"/></g>
+<g fill="#fee2e2" stroke="#dc2626"><rect x="300" y="228" width="170" height="50" rx="8" stroke-width="3"/><rect x="500" y="228" width="170" height="50" rx="8"/><rect x="700" y="228" width="170" height="50" rx="8"/></g>
+<g fill="#111827"><text x="385" y="98">primary · permanent</text><text x="585" y="98">permanent</text><text x="785" y="98">permanent</text><text x="385" y="178">temporary</text><text x="585" y="178">primary · permanent</text><text x="785" y="178">permanent</text><text x="385" y="258">primary · no slot</text><text x="585" y="258">no slot</text><text x="785" y="258">no slot</text><text x="385" y="338">primary · permanent</text><text x="585" y="338">permanent</text><text x="785" y="338">permanent</text><text x="385" y="418">temporary</text><text x="585" y="418">permanent</text><text x="785" y="418">primary · permanent</text></g></g>
+</svg>
